@@ -9,12 +9,14 @@ namespace My.Api.Application.UnitTests.UseCases.Clients;
 public class CreateClientCommandHandlerTests
 {
     private readonly Mock<IClientRepository> _mockRepository;
+    private readonly Mock<IUnitOfWork> _mockUnitOfWork;
     private readonly CreateClientCommandHandler _handler;
 
     public CreateClientCommandHandlerTests()
     {
         _mockRepository = new Mock<IClientRepository>();
-        _handler = new CreateClientCommandHandler(_mockRepository.Object);
+        _mockUnitOfWork = new Mock<IUnitOfWork>();
+        _handler = new CreateClientCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
     }
 
     [Fact]

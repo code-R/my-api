@@ -12,12 +12,14 @@ namespace My.Api.Application.UnitTests.UseCases.Products;
 public class UpdateProductCommandHandlerTests
 {
     private readonly Mock<IProductRepository> _mockRepository;
+    private readonly Mock<IUnitOfWork> _mockUnitOfWork;
     private readonly UpdateProductCommandHandler _handler;
 
     public UpdateProductCommandHandlerTests()
     {
         _mockRepository = new Mock<IProductRepository>();
-        _handler = new UpdateProductCommandHandler(_mockRepository.Object);
+        _mockUnitOfWork = new Mock<IUnitOfWork>();
+        _handler = new UpdateProductCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
     }
 
     #region Scenario 1: Product exists, valid update

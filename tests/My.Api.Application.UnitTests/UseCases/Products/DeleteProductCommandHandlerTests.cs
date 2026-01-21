@@ -12,12 +12,14 @@ namespace My.Api.Application.UnitTests.UseCases.Products;
 public class DeleteProductCommandHandlerTests
 {
     private readonly Mock<IProductRepository> _mockRepository;
+    private readonly Mock<IUnitOfWork> _mockUnitOfWork;
     private readonly DeleteProductCommandHandler _handler;
 
     public DeleteProductCommandHandlerTests()
     {
         _mockRepository = new Mock<IProductRepository>();
-        _handler = new DeleteProductCommandHandler(_mockRepository.Object);
+        _mockUnitOfWork = new Mock<IUnitOfWork>();
+        _handler = new DeleteProductCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
     }
 
     #region Scenario 1: Product exists, successful delete

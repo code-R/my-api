@@ -12,12 +12,14 @@ namespace My.Api.Application.UnitTests.UseCases.Products;
 public class CreateProductCommandHandlerTests
 {
     private readonly Mock<IProductRepository> _mockRepository;
+    private readonly Mock<IUnitOfWork> _mockUnitOfWork;
     private readonly CreateProductCommandHandler _handler;
 
     public CreateProductCommandHandlerTests()
     {
         _mockRepository = new Mock<IProductRepository>();
-        _handler = new CreateProductCommandHandler(_mockRepository.Object);
+        _mockUnitOfWork = new Mock<IUnitOfWork>();
+        _handler = new CreateProductCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
     }
 
     #region Scenario 1: Valid product creation
