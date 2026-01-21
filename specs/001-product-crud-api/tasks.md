@@ -18,8 +18,8 @@
 
 **Purpose**: Verify project structure and dependencies are in place
 
-- [ ] T001 Verify Clean Architecture project structure exists (src/My.Api.Domain, Application, Infrastructure, Presentation)
-- [ ] T002 Verify test project structure exists (tests/My.Api.Domain.UnitTests, Application.UnitTests, IntegrationTests)
+- [x] T001 Verify Clean Architecture project structure exists (src/My.Api.Domain, Application, Infrastructure, Presentation)
+- [x] T002 Verify test project structure exists (tests/My.Api.Domain.UnitTests, Application.UnitTests, IntegrationTests)
 
 ---
 
@@ -31,25 +31,25 @@
 
 ### Domain Entity (TDD)
 
-- [ ] T003 Write failing unit tests for Product entity (Create, UpdateName, UpdatePrice, UpdateDescription, validation) in tests/My.Api.Domain.UnitTests/Aggregates/Products/ProductTests.cs
-- [ ] T004 Implement Product aggregate root entity in src/My.Api.Domain/Aggregates/Products/Product.cs
-- [ ] T005 Implement ProductErrors static class in src/My.Api.Domain/Aggregates/Products/ProductErrors.cs
+- [x] T003 Write failing unit tests for Product entity (Create, UpdateName, UpdatePrice, UpdateDescription, validation) in tests/My.Api.Domain.UnitTests/Aggregates/Products/ProductTests.cs
+- [x] T004 Implement Product aggregate root entity in src/My.Api.Domain/Aggregates/Products/Product.cs
+- [x] T005 Implement ProductErrors static class in src/My.Api.Domain/Aggregates/Products/ProductErrors.cs
 
 ### Application Layer Contracts
 
-- [ ] T006 [P] Define IProductRepository interface in src/My.Api.Application/Common/Interfaces/IProductRepository.cs
-- [ ] T007 [P] Define ProductDto record in src/My.Api.Application/UseCases/Products/Queries/GetProduct/ProductDto.cs
+- [x] T006 [P] Define IProductRepository interface in src/My.Api.Application/Common/Interfaces/IProductRepository.cs
+- [x] T007 [P] Define ProductDto record in src/My.Api.Application/UseCases/Products/Queries/GetProduct/ProductDto.cs
 
 ### Infrastructure Layer
 
-- [ ] T008 Implement ProductConfiguration (EF Core) in src/My.Api.Infrastructure/Persistence/Configurations/ProductConfiguration.cs
-- [ ] T009 Add DbSet<Product> to AppDbContext in src/My.Api.Infrastructure/Persistence/AppDbContext.cs
-- [ ] T010 Implement ProductRepository in src/My.Api.Infrastructure/Persistence/Repositories/ProductRepository.cs
-- [ ] T011 Register IProductRepository in DI container in src/My.Api.Infrastructure/DependencyInjection.cs
+- [x] T008 Implement ProductConfiguration (EF Core) in src/My.Api.Infrastructure/Persistence/Configurations/ProductConfiguration.cs
+- [x] T009 Add DbSet<Product> to AppDbContext in src/My.Api.Infrastructure/Persistence/AppDbContext.cs
+- [x] T010 Implement ProductRepository in src/My.Api.Infrastructure/Persistence/Repositories/ProductRepository.cs
+- [x] T011 Register IProductRepository in DI container in src/My.Api.Infrastructure/DependencyInjection.cs
 
 ### Presentation Layer Setup
 
-- [ ] T012 Create ProductsController skeleton with constructor injection in src/My.Api.Presentation/Controllers/ProductsController.cs
+- [x] T012 Create ProductsController skeleton with constructor injection in src/My.Api.Presentation/Controllers/ProductsController.cs
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -68,14 +68,14 @@
 
 ### Tests for US1
 
-- [ ] T013 [US1] Write failing BDD tests for CreateProductCommandHandler (3 scenarios: valid create, missing name, negative price) in tests/My.Api.Application.UnitTests/UseCases/Products/CreateProductCommandHandlerTests.cs
+- [x] T013 [US1] Write failing BDD tests for CreateProductCommandHandler (3 scenarios: valid create, missing name, negative price) in tests/My.Api.Application.UnitTests/UseCases/Products/CreateProductCommandHandlerTests.cs
 
 ### Implementation for US1
 
-- [ ] T014 [US1] Implement CreateProductCommand record in src/My.Api.Application/UseCases/Products/Commands/CreateProduct/CreateProductCommand.cs
-- [ ] T015 [US1] Implement CreateProductCommandValidator in src/My.Api.Application/UseCases/Products/Commands/CreateProduct/CreateProductCommandValidator.cs
-- [ ] T016 [US1] Implement CreateProductCommandHandler to pass tests in src/My.Api.Application/UseCases/Products/Commands/CreateProduct/CreateProductCommandHandler.cs
-- [ ] T017 [US1] Add POST /api/products endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
+- [x] T014 [US1] Implement CreateProductCommand record in src/My.Api.Application/UseCases/Products/Commands/CreateProduct/CreateProductCommand.cs
+- [x] T015 [US1] Implement CreateProductCommandValidator in src/My.Api.Application/UseCases/Products/Commands/CreateProduct/CreateProductCommandValidator.cs
+- [x] T016 [US1] Implement CreateProductCommandHandler to pass tests in src/My.Api.Application/UseCases/Products/Commands/CreateProduct/CreateProductCommandHandler.cs
+- [x] T017 [US1] Add POST /api/products endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
 
 **Checkpoint**: User Story 1 complete - can create products via POST /api/products
 
@@ -93,13 +93,13 @@
 
 ### Tests for US2
 
-- [ ] T018 [US2] Write failing BDD tests for GetProductQueryHandler (2 scenarios: found, not found) in tests/My.Api.Application.UnitTests/UseCases/Products/GetProductQueryHandlerTests.cs
+- [x] T018 [US2] Write failing BDD tests for GetProductQueryHandler (2 scenarios: found, not found) in tests/My.Api.Application.UnitTests/UseCases/Products/GetProductQueryHandlerTests.cs
 
 ### Implementation for US2
 
-- [ ] T019 [US2] Implement GetProductQuery record in src/My.Api.Application/UseCases/Products/Queries/GetProduct/GetProductQuery.cs
-- [ ] T020 [US2] Implement GetProductQueryHandler to pass tests in src/My.Api.Application/UseCases/Products/Queries/GetProduct/GetProductQueryHandler.cs
-- [ ] T021 [US2] Add GET /api/products/{id} endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
+- [x] T019 [US2] Implement GetProductQuery record in src/My.Api.Application/UseCases/Products/Queries/GetProduct/GetProductQuery.cs
+- [x] T020 [US2] Implement GetProductQueryHandler to pass tests in src/My.Api.Application/UseCases/Products/Queries/GetProduct/GetProductQueryHandler.cs
+- [x] T021 [US2] Add GET /api/products/{id} endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
 
 **Checkpoint**: User Stories 1 & 2 complete - can create and retrieve products
 
@@ -117,13 +117,13 @@
 
 ### Tests for US3
 
-- [ ] T022 [US3] Write failing BDD tests for GetProductsQueryHandler (2 scenarios: multiple products, empty list) in tests/My.Api.Application.UnitTests/UseCases/Products/GetProductsQueryHandlerTests.cs
+- [x] T022 [US3] Write failing BDD tests for GetProductsQueryHandler (2 scenarios: multiple products, empty list) in tests/My.Api.Application.UnitTests/UseCases/Products/GetProductsQueryHandlerTests.cs
 
 ### Implementation for US3
 
-- [ ] T023 [US3] Implement GetProductsQuery record in src/My.Api.Application/UseCases/Products/Queries/GetProducts/GetProductsQuery.cs
-- [ ] T024 [US3] Implement GetProductsQueryHandler to pass tests in src/My.Api.Application/UseCases/Products/Queries/GetProducts/GetProductsQueryHandler.cs
-- [ ] T025 [US3] Add GET /api/products endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
+- [x] T023 [US3] Implement GetProductsQuery record in src/My.Api.Application/UseCases/Products/Queries/GetProducts/GetProductsQuery.cs
+- [x] T024 [US3] Implement GetProductsQueryHandler to pass tests in src/My.Api.Application/UseCases/Products/Queries/GetProducts/GetProductsQueryHandler.cs
+- [x] T025 [US3] Add GET /api/products endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
 
 **Checkpoint**: User Stories 1-3 complete - full read capability
 
@@ -142,14 +142,14 @@
 
 ### Tests for US4
 
-- [ ] T026 [US4] Write failing BDD tests for UpdateProductCommandHandler (3 scenarios: valid update, not found, validation error) in tests/My.Api.Application.UnitTests/UseCases/Products/UpdateProductCommandHandlerTests.cs
+- [x] T026 [US4] Write failing BDD tests for UpdateProductCommandHandler (3 scenarios: valid update, not found, validation error) in tests/My.Api.Application.UnitTests/UseCases/Products/UpdateProductCommandHandlerTests.cs
 
 ### Implementation for US4
 
-- [ ] T027 [US4] Implement UpdateProductCommand record in src/My.Api.Application/UseCases/Products/Commands/UpdateProduct/UpdateProductCommand.cs
-- [ ] T028 [US4] Implement UpdateProductCommandValidator in src/My.Api.Application/UseCases/Products/Commands/UpdateProduct/UpdateProductCommandValidator.cs
-- [ ] T029 [US4] Implement UpdateProductCommandHandler to pass tests in src/My.Api.Application/UseCases/Products/Commands/UpdateProduct/UpdateProductCommandHandler.cs
-- [ ] T030 [US4] Add PUT /api/products/{id} endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
+- [x] T027 [US4] Implement UpdateProductCommand record in src/My.Api.Application/UseCases/Products/Commands/UpdateProduct/UpdateProductCommand.cs
+- [x] T028 [US4] Implement UpdateProductCommandValidator in src/My.Api.Application/UseCases/Products/Commands/UpdateProduct/UpdateProductCommandValidator.cs
+- [x] T029 [US4] Implement UpdateProductCommandHandler to pass tests in src/My.Api.Application/UseCases/Products/Commands/UpdateProduct/UpdateProductCommandHandler.cs
+- [x] T030 [US4] Add PUT /api/products/{id} endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
 
 **Checkpoint**: User Stories 1-4 complete - full CRUD except delete
 
@@ -167,13 +167,13 @@
 
 ### Tests for US5
 
-- [ ] T031 [US5] Write failing BDD tests for DeleteProductCommandHandler (2 scenarios: successful delete, not found) in tests/My.Api.Application.UnitTests/UseCases/Products/DeleteProductCommandHandlerTests.cs
+- [x] T031 [US5] Write failing BDD tests for DeleteProductCommandHandler (2 scenarios: successful delete, not found) in tests/My.Api.Application.UnitTests/UseCases/Products/DeleteProductCommandHandlerTests.cs
 
 ### Implementation for US5
 
-- [ ] T032 [US5] Implement DeleteProductCommand record in src/My.Api.Application/UseCases/Products/Commands/DeleteProduct/DeleteProductCommand.cs
-- [ ] T033 [US5] Implement DeleteProductCommandHandler to pass tests in src/My.Api.Application/UseCases/Products/Commands/DeleteProduct/DeleteProductCommandHandler.cs
-- [ ] T034 [US5] Add DELETE /api/products/{id} endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
+- [x] T032 [US5] Implement DeleteProductCommand record in src/My.Api.Application/UseCases/Products/Commands/DeleteProduct/DeleteProductCommand.cs
+- [x] T033 [US5] Implement DeleteProductCommandHandler to pass tests in src/My.Api.Application/UseCases/Products/Commands/DeleteProduct/DeleteProductCommandHandler.cs
+- [x] T034 [US5] Add DELETE /api/products/{id} endpoint to ProductsController in src/My.Api.Presentation/Controllers/ProductsController.cs
 
 **Checkpoint**: All user stories complete - full CRUD functionality
 
@@ -183,9 +183,9 @@
 
 **Purpose**: End-to-end validation and cross-cutting concerns
 
-- [ ] T035 [P] Write integration tests for all endpoints using Testcontainers in tests/My.Api.IntegrationTests/Products/ProductsControllerTests.cs
-- [ ] T036 Add structured logging at controller boundaries in src/My.Api.Presentation/Controllers/ProductsController.cs
-- [ ] T037 Run quickstart.md validation (all verification steps pass)
+- [x] T035 [P] Write integration tests for all endpoints using Testcontainers in tests/My.Api.IntegrationTests/Products/ProductsControllerTests.cs
+- [x] T036 Add structured logging at controller boundaries in src/My.Api.Presentation/Controllers/ProductsController.cs
+- [x] T037 Run quickstart.md validation (all verification steps pass)
 
 ---
 
