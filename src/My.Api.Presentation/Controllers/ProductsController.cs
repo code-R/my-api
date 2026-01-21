@@ -1,4 +1,5 @@
 using My.Api.Application.UseCases.Products.Commands.CreateProduct;
+using My.Api.Application.UseCases.Products.Commands.DeleteProduct;
 using My.Api.Application.UseCases.Products.Commands.UpdateProduct;
 using My.Api.Application.UseCases.Products.Queries.GetProduct;
 using My.Api.Application.UseCases.Products.Queries.GetProducts;
@@ -71,6 +72,21 @@ public class ProductsController : ApiControllerBase
 
         return result.Match(
             product => Ok(product),
+            errors => Problem(errors));
+    }
+
+    /// <summary>
+    /// Deletes a product.
+    /// </summary>
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteProduct(int id)
+    {
+        var result = await Sender.Send(new DeleteProductCommand(id));
+
+        return result.Match(
+            _ => NoContent(),
             errors => Problem(errors));
     }
 }
