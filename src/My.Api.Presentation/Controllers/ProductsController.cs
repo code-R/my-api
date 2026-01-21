@@ -34,7 +34,10 @@ public class ProductsController : ApiControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetProduct(int id)
     {
-        // Placeholder - will be implemented in T020
-        return NotFound();
+        var result = await Sender.Send(new GetProductQuery(id));
+
+        return result.Match(
+            product => Ok(product),
+            errors => Problem(errors));
     }
 }
