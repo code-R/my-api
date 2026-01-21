@@ -1,5 +1,6 @@
 using My.Api.Application.UseCases.Products.Commands.CreateProduct;
 using My.Api.Application.UseCases.Products.Queries.GetProduct;
+using My.Api.Application.UseCases.Products.Queries.GetProducts;
 using Microsoft.AspNetCore.Mvc;
 
 namespace My.Api.Presentation.Controllers;
@@ -23,6 +24,20 @@ public class ProductsController : ApiControllerBase
 
         return result.Match(
             product => CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product),
+            errors => Problem(errors));
+    }
+
+    /// <summary>
+    /// Gets all products.
+    /// </summary>
+    [HttpGet]
+    [ProducesResponseType(typeof(IReadOnlyList<ProductDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetProducts()
+    {
+        var result = await Sender.Send(new GetProductsQuery());
+
+        return result.Match(
+            products => Ok(products),
             errors => Problem(errors));
     }
 
