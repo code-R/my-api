@@ -1,4 +1,4 @@
-.PHONY: help dev build test test-unit test-int test-arch up down infra clean lint format coverage restore watch urls status
+.PHONY: help dev build test test-unit test-int test-arch up down infra clean lint format coverage restore watch urls status release
 
 # Colors for output
 CYAN := \033[0;36m
@@ -49,6 +49,9 @@ help:
 	@echo "$(GREEN)Code Quality:$(NC)"
 	@echo "  make lint        Run code analysis"
 	@echo "  make format      Format code"
+	@echo ""
+	@echo "$(GREEN)Release:$(NC)"
+	@echo "  make release     Preview changelog and version bump (dry-run)"
 	@echo ""
 
 ## dev: Start infrastructure and run API with hot reload
@@ -153,3 +156,14 @@ urls:
 status:
 	@echo "$(CYAN)Container Status:$(NC)"
 	@docker compose -f $(COMPOSE_FILE) ps
+
+## release: Preview changelog and version bump (dry-run, no changes made)
+release:
+	@echo "$(GREEN)Previewing release changes...$(NC)"
+	@echo "$(CYAN)This shows what changelog and version CI will generate$(NC)"
+	@echo "$(CYAN)No changes will be made to your repository$(NC)"
+	@echo ""
+	@npx --yes release-please manifest-pr \
+		--config-file=release-please-config.json \
+		--manifest-file=.release-please-manifest.json \
+		--dry-run || echo "$(YELLOW)Note: Dry-run preview may show errors if no commits since last release$(NC)"

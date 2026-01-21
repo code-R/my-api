@@ -4,11 +4,13 @@
     <Project Path="src/My.Api.Application/My.Api.Application.csproj" />
     <Project Path="src/My.Api.Infrastructure/My.Api.Infrastructure.csproj" />
     <Project Path="src/My.Api.Presentation/My.Api.Presentation.csproj" />
+    <Project Path="src/My.Api.Analyzers/My.Api.Analyzers.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/My.Api.Domain.UnitTests/My.Api.Domain.UnitTests.csproj" />
     <Project Path="tests/My.Api.Application.UnitTests/My.Api.Application.UnitTests.csproj" />
     <Project Path="tests/My.Api.ArchitectureTests/My.Api.ArchitectureTests.csproj" />
     <Project Path="tests/My.Api.IntegrationTests/My.Api.IntegrationTests.csproj" />
+    <Project Path="tests/My.Api.Analyzers.Tests/My.Api.Analyzers.Tests.csproj" />
   </Folder>
 </Solution>

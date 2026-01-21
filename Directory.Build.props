@@ -6,4 +6,11 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
+
+  <!-- Reference custom analyzers for src projects (excluding the analyzer project itself) -->
+  <ItemGroup Condition="$(MSBuildProjectDirectory.Contains('src')) AND !$(MSBuildProjectName.Contains('Analyzers'))">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)src\My.Api.Analyzers\My.Api.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
 </Project>
