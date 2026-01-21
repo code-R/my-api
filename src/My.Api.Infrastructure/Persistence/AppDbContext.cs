@@ -1,4 +1,5 @@
 using My.Api.Domain.Aggregates.Clients;
+using My.Api.Domain.Aggregates.Products;
 using Microsoft.EntityFrameworkCore;
 
 namespace My.Api.Infrastructure.Persistence;
@@ -14,6 +15,7 @@ public class AppDbContext : DbContext
     }
 
     public DbSet<Client> Clients => Set<Client>();
+    public DbSet<Product> Products => Set<Product>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

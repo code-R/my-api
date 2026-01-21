@@ -41,6 +41,7 @@ public static class DependencyInjection
 
         // Repositories
         services.AddScoped<IClientRepository, ClientRepository>();
+        services.AddScoped<IProductRepository, ProductRepository>();
 
         // Services
         services.AddHttpContextAccessor();
