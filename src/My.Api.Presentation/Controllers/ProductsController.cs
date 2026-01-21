@@ -1,3 +1,5 @@
+using My.Api.Application.UseCases.Products.Commands.CreateProduct;
+using My.Api.Application.UseCases.Products.Queries.GetProduct;
 using Microsoft.AspNetCore.Mvc;
 
 namespace My.Api.Presentation.Controllers;
@@ -8,5 +10,31 @@ namespace My.Api.Presentation.Controllers;
 [Route("api/[controller]")]
 public class ProductsController : ApiControllerBase
 {
-    // Endpoints will be added in subsequent tasks
+    /// <summary>
+    /// Creates a new product.
+    /// </summary>
+    [HttpPost]
+    [ProducesResponseType(typeof(ProductDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> CreateProduct([FromBody] CreateProductCommand command)
+    {
+        var result = await Sender.Send(command);
+
+        return result.Match(
+            product => CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product),
+            errors => Problem(errors));
+    }
+
+    /// <summary>
+    /// Gets a product by ID.
+    /// </summary>
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetProduct(int id)
+    {
+        // Placeholder - will be implemented in T020
+        return NotFound();
+    }
 }
