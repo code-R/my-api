@@ -13,10 +13,12 @@ namespace My.Api.Application.UseCases.Clients.Commands.CreateClient;
 public class CreateClientCommandHandler : IRequestHandler<CreateClientCommand, ErrorOr<ClientDto>>
 {
     private readonly IClientRepository _repository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public CreateClientCommandHandler(IClientRepository repository)
+    public CreateClientCommandHandler(IClientRepository repository, IUnitOfWork unitOfWork)
     {
         _repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<ErrorOr<ClientDto>> Handle(CreateClientCommand command, CancellationToken cancellationToken)
@@ -37,6 +39,7 @@ public class CreateClientCommandHandler : IRequestHandler<CreateClientCommand, E
         var client = Client.Create(command.Name, command.ClientIdentifier, command.Description);
 
         await _repository.AddAsync(client, cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return client.Adapt<ClientDto>();
     }

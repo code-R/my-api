@@ -13,10 +13,12 @@ namespace My.Api.Application.UseCases.Products.Commands.CreateProduct;
 public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, ErrorOr<ProductDto>>
 {
     private readonly IProductRepository _repository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public CreateProductCommandHandler(IProductRepository repository)
+    public CreateProductCommandHandler(IProductRepository repository, IUnitOfWork unitOfWork)
     {
         _repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<ErrorOr<ProductDto>> Handle(CreateProductCommand command, CancellationToken cancellationToken)
@@ -31,6 +33,7 @@ public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand,
         var product = Product.Create(command.Name, command.Price, command.Description);
 
         await _repository.AddAsync(product, cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return product.Adapt<ProductDto>();
     }

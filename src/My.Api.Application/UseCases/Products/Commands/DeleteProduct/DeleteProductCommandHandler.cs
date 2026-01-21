@@ -11,10 +11,12 @@ namespace My.Api.Application.UseCases.Products.Commands.DeleteProduct;
 public class DeleteProductCommandHandler : IRequestHandler<DeleteProductCommand, ErrorOr<bool>>
 {
     private readonly IProductRepository _repository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public DeleteProductCommandHandler(IProductRepository repository)
+    public DeleteProductCommandHandler(IProductRepository repository, IUnitOfWork unitOfWork)
     {
         _repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<ErrorOr<bool>> Handle(DeleteProductCommand command, CancellationToken cancellationToken)
@@ -27,6 +29,7 @@ public class DeleteProductCommandHandler : IRequestHandler<DeleteProductCommand,
         }
 
         await _repository.DeleteAsync(product, cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return true;
     }
