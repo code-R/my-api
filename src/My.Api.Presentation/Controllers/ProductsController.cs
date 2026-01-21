@@ -1,4 +1,5 @@
 using My.Api.Application.UseCases.Products.Commands.CreateProduct;
+using My.Api.Application.UseCases.Products.Commands.UpdateProduct;
 using My.Api.Application.UseCases.Products.Queries.GetProduct;
 using My.Api.Application.UseCases.Products.Queries.GetProducts;
 using Microsoft.AspNetCore.Mvc;
@@ -55,4 +56,26 @@ public class ProductsController : ApiControllerBase
             product => Ok(product),
             errors => Problem(errors));
     }
+
+    /// <summary>
+    /// Updates an existing product.
+    /// </summary>
+    [HttpPut("{id:int}")]
+    [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateProduct(int id, [FromBody] UpdateProductRequest request)
+    {
+        var command = new UpdateProductCommand(id, request.Name, request.Price, request.Description);
+        var result = await Sender.Send(command);
+
+        return result.Match(
+            product => Ok(product),
+            errors => Problem(errors));
+    }
 }
+
+/// <summary>
+/// Request body for updating a product.
+/// </summary>
+public record UpdateProductRequest(string Name, decimal Price, string? Description);
