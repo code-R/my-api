@@ -1,0 +1,52 @@
+services:
+  My.Api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=My.Api;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true
+      - Serilog__SeqUrl=http://seq:80
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - My.Api-network
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "YourStrong@Passw0rd" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks:
+      - My.Api-network
+
+  seq:
+    image: datalust/seq:latest
+    environment:
+      - ACCEPT_EULA=Y
+    ports:
+      - "5341:80"
+    volumes:
+      - seq-data:/data
+    networks:
+      - My.Api-network
+
+networks:
+  My.Api-network:
+    driver: bridge
+
+volumes:
+  sqlserver-data:
+  seq-data:

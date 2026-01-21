@@ -1,0 +1,19 @@
+@baseUrl = https://localhost:7001
+
+### Health Check
+GET {{baseUrl}}/api/health/ping
+Accept: application/json
+
+### Create Client
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "Test Client",
+  "clientIdentifier": "test-client",
+  "description": "A test client created via HTTP request"
+}
+
+### Get Client by ID
+GET {{baseUrl}}/api/clients/1
+Accept: application/json
