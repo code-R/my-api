@@ -43,7 +43,7 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
             return await next();
         }
 
-        // If TResponse is ErrorOr<T>, return errors
+        // If TResponse is ErrorOr<T>, return errors using reflection to invoke implicit operator
         var responseType = typeof(TResponse);
         if (responseType.IsGenericType &&
             responseType.GetGenericTypeDefinition() == typeof(ErrorOr<>))
@@ -52,8 +52,19 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
                 .Select(f => Error.Validation(f.PropertyName, f.ErrorMessage))
                 .ToList();
 
-            // Create ErrorOr<T> with errors
-            return (TResponse)(object)errors;
+            // Use implicit conversion operator by creating ErrorOr<T> via reflection
+            // The implicit operator from List<Error> handles the conversion
+            var implicitOperator = responseType.GetMethod(
+                "op_Implicit",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public,
+                null,
+                [typeof(List<Error>)],
+                null);
+
+            if (implicitOperator != null)
+            {
+                return (TResponse)implicitOperator.Invoke(null, [errors])!;
+            }
         }
 
         // Otherwise throw validation exception
