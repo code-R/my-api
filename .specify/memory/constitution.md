@@ -54,15 +54,33 @@ Tests MUST mirror source structure:
 
 ### III. Railway-Oriented Error Handling
 
-All operations that can fail MUST use the ErrorOr pattern:
+#### Application Layer (Handlers)
+
+Commands and queries MUST use the ErrorOr pattern for business outcomes:
 
 - Commands and queries MUST return `ErrorOr<T>` instead of throwing exceptions
-- Domain errors MUST be defined as typed Error objects in the Domain layer
+- Domain errors (not found, conflict, validation) MUST be defined as typed Error objects in the Domain layer
 - Controllers MUST use pattern matching to convert ErrorOr results to HTTP responses
-- Exceptions are reserved for truly exceptional/unrecoverable situations only
 
 **Rationale**: Explicit error handling makes failure modes visible in type signatures,
 eliminates hidden control flow, and forces callers to handle all outcomes.
+
+#### Domain Layer (Entities/Aggregates)
+
+Domain entities MAY use guard clauses that throw exceptions for invariant violations:
+
+- Guard clauses throwing `ArgumentException` or `ArgumentNullException` are permitted for:
+  - Null checks on required parameters
+  - Value range violations (negative prices, empty names)
+  - State invariants that should never occur if callers are well-behaved
+- These represent **programming errors** (bugs), not business logic outcomes
+- Handler code SHOULD validate inputs using FluentValidation before calling domain methods
+- `ExceptionHandlingMiddleware` converts unhandled exceptions to 500 responses
+
+**Rationale**: Domain guard clauses enforce invariants at the lowest level as a safety net.
+Application layer uses ErrorOr for business logic outcomes (not found, duplicate, conflict).
+This layered approach provides defense-in-depth: validation pipeline catches most issues,
+domain guards catch programming errors that slip through.
 
 ### IV. Cloud Native & Observability
 
@@ -262,4 +280,4 @@ For day-to-day development guidance beyond this constitution, refer to:
 - `docs/` directory for detailed technical documentation
 - `.specify/` for feature specifications and implementation plans
 
-**Version**: 1.0.0 | **Ratified**: 2026-01-21 | **Last Amended**: 2026-01-21
+**Version**: 1.0.1 | **Ratified**: 2026-01-21 | **Last Amended**: 2026-01-21
