@@ -31,19 +31,18 @@ public class ProductRepository : IProductRepository
     public async Task AddAsync(Product entity, CancellationToken cancellationToken = default)
     {
         await _context.Products.AddAsync(entity, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task UpdateAsync(Product entity, CancellationToken cancellationToken = default)
+    public Task UpdateAsync(Product entity, CancellationToken cancellationToken = default)
     {
         _context.Products.Update(entity);
-        await _context.SaveChangesAsync(cancellationToken);
+        return Task.CompletedTask;
     }
 
-    public async Task DeleteAsync(Product entity, CancellationToken cancellationToken = default)
+    public Task DeleteAsync(Product entity, CancellationToken cancellationToken = default)
     {
         _context.Products.Remove(entity);
-        await _context.SaveChangesAsync(cancellationToken);
+        return Task.CompletedTask;
     }
 
     public async Task<bool> ExistsByNameAsync(string name, CancellationToken cancellationToken = default)

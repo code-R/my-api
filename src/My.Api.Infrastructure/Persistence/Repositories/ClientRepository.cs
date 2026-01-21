@@ -37,19 +37,18 @@ public class ClientRepository : IClientRepository
     public async Task AddAsync(Client entity, CancellationToken cancellationToken = default)
     {
         await _context.Clients.AddAsync(entity, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task UpdateAsync(Client entity, CancellationToken cancellationToken = default)
+    public Task UpdateAsync(Client entity, CancellationToken cancellationToken = default)
     {
         _context.Clients.Update(entity);
-        await _context.SaveChangesAsync(cancellationToken);
+        return Task.CompletedTask;
     }
 
-    public async Task DeleteAsync(Client entity, CancellationToken cancellationToken = default)
+    public Task DeleteAsync(Client entity, CancellationToken cancellationToken = default)
     {
         _context.Clients.Remove(entity);
-        await _context.SaveChangesAsync(cancellationToken);
+        return Task.CompletedTask;
     }
 
     public async Task<bool> ExistsByNameAsync(string name, CancellationToken cancellationToken = default)

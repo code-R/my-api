@@ -39,6 +39,9 @@ public static class DependencyInjection
             options.AddInterceptors(interceptor);
         });
 
+        // Unit of Work
+        services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
+
         // Repositories
         services.AddScoped<IClientRepository, ClientRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();
