@@ -1,0 +1,276 @@
+openapi: 3.0.3
+info:
+  title: Products API
+  description: CRUD API for managing products in the catalog
+  version: 1.0.0
+
+servers:
+  - url: /api
+    description: Base API path
+
+paths:
+  /products:
+    get:
+      summary: List all products
+      operationId: getProducts
+      tags:
+        - Products
+      responses:
+        '200':
+          description: List of all products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+    post:
+      summary: Create a new product
+      operationId: createProduct
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProductCommand'
+      responses:
+        '201':
+          description: Product created successfully
+          headers:
+            Location:
+              description: URL of the created product
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDto'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+  /products/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Product identifier
+        schema:
+          type: integer
+          format: int32
+
+    get:
+      summary: Get a product by ID
+      operationId: getProduct
+      tags:
+        - Products
+      responses:
+        '200':
+          description: Product found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDto'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+    put:
+      summary: Update an existing product
+      operationId: updateProduct
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProductRequest'
+      responses:
+        '200':
+          description: Product updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDto'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+    delete:
+      summary: Delete a product
+      operationId: deleteProduct
+      tags:
+        - Products
+      responses:
+        '204':
+          description: Product deleted successfully
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+components:
+  schemas:
+    ProductDto:
+      type: object
+      description: Product data transfer object
+      required:
+        - id
+        - name
+        - price
+        - createdAt
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: Unique product identifier
+          example: 1
+        name:
+          type: string
+          description: Product name
+          maxLength: 200
+          example: "Widget Pro"
+        description:
+          type: string
+          nullable: true
+          description: Product description
+          maxLength: 2000
+          example: "A professional-grade widget for all your needs"
+        price:
+          type: number
+          format: decimal
+          description: Product price
+          minimum: 0
+          example: 29.99
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        modifiedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Last modification timestamp
+
+    CreateProductCommand:
+      type: object
+      description: Command to create a new product
+      required:
+        - name
+        - price
+      properties:
+        name:
+          type: string
+          description: Product name
+          minLength: 1
+          maxLength: 200
+          example: "Widget Pro"
+        description:
+          type: string
+          nullable: true
+          description: Product description
+          maxLength: 2000
+          example: "A professional-grade widget for all your needs"
+        price:
+          type: number
+          format: decimal
+          description: Product price (must be non-negative)
+          minimum: 0
+          example: 29.99
+
+    UpdateProductRequest:
+      type: object
+      description: Request body for updating a product
+      required:
+        - name
+        - price
+      properties:
+        name:
+          type: string
+          description: Product name
+          minLength: 1
+          maxLength: 200
+          example: "Widget Pro Plus"
+        description:
+          type: string
+          nullable: true
+          description: Product description
+          maxLength: 2000
+          example: "An upgraded professional-grade widget"
+        price:
+          type: number
+          format: decimal
+          description: Product price (must be non-negative)
+          minimum: 0
+          example: 39.99
+
+    ProblemDetails:
+      type: object
+      description: RFC 7807 Problem Details
+      properties:
+        type:
+          type: string
+          description: URI reference identifying the problem type
+        title:
+          type: string
+          description: Short human-readable summary
+        status:
+          type: integer
+          description: HTTP status code
+        detail:
+          type: string
+          description: Human-readable explanation
+        instance:
+          type: string
+          description: URI reference identifying the occurrence
